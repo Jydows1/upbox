@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#111111">
+    <title>Школа Бокса Алексея Климцева</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Палитра */
+        :root {
+            --bg-dark: #111111;
+            --surface: #1C1C1E;
+            --text-main: #F5F5F7;
+            --text-muted: #86868B;
+            --accent: #FFFFFF;
+            --radius-lg: 20px;
+            --radius-sm: 12px;
+        }
+
+        /* Сброс и база */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.5;
+            overflow-x: hidden;
+            scroll-behavior: smooth; /* Плавный скролл по якорным ссылкам */
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Навигация */
+        header {
+            padding: 30px 0;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            margin-left: 30px;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        /* Главный экран */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 700;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--bg-dark);
+            padding: 16px 32px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: scale(0.98);
+        }
+
+        /* Секции */
+        section {
+            padding: 120px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+
+        /* Карточки */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background-color: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            text-align: left;
+            transition: background-color 0.3s ease;
+        }
+
+        .card:hover {
+            background-color: #242426;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Фото */
+        .photo-wrapper img {
+            width: 100%;
+            border-radius: var(--radius-sm);
+            filter: grayscale(100%);
+            opacity: 0.8;
+            transition: all 0.5s ease;
+        }
+
+        .photo-wrapper:hover img {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        /* --- НОВЫЕ СТИЛИ --- */
+
+        /* FAQ Аккордеон (нативный, без JS) */
+        .faq-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        details {
+            border-bottom: 1px solid #333;
+            padding: 24px 0;
+        }
+
+        details:first-of-type {
+            border-top: 1px solid #333;
+        }
+
+        summary {
+            font-size: 1.2rem;
+            font-weight: 500;
+            cursor: pointer;
+            list-style: none; /* Убираем стандартный треугольник */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Убираем треугольник в Safari */
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        /* Кастомный плюсик */
+        summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            transition: transform 0.3s ease;
+        }
+
+        /* Анимация минуса при открытии */
+        details[open] summary::after {
+            content: '−'; /* Знак минуса, а не дефис */
+            transform: rotate(180deg);
+        }
+
+        .faq-content {
+            padding-top: 16px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            animation: fadeDown 0.3s ease-in-out;
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Финальный CTA (Контакты) */
+        .cta-section {
+            text-align: center;
+            padding: 150px 0; /* Максимум воздуха для акцента */
+        }
+
+        .cta-section h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+        /* --- БЛАГОРОДНАЯ АНИМАЦИЯ (Reveal) --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px); /* Элемент изначально опущен на 40px */
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); /* Очень плавная кривая анимации, как в iOS */
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Задержка для карточек, чтобы они появлялись по очереди (эффект каскада) */
+        .card:nth-child(1) { transition-delay: 0.1s; }
+        .card:nth-child(2) { transition-delay: 0.2s; }
+        .card:nth-child(3) { transition-delay: 0.3s; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <nav>
+                <div class="logo">Школа Бокса</div>
+                <div class="links">
+                    <a href="#about">Тренер</a>
+                    <a href="#services">Услуги</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Искусство<br>побеждать.</h1>
+            <p>Профессиональная подготовка под руководством мастера спорта. Без лишней воды, только дисциплина и результат.</p>
+            <a href="#contacts" class="btn">Записаться на тренировку</a>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Форматы работы</h2>
+            </div>
+            <div class="grid-3">
+                <div class="card reveal">
+                    <h3>Взрослая группа</h3>
+                    <p>Вт, Чт — 20:00. Сб — 13:00. <br>Работа в парах, снаряды, ОФП и спарринги. Идеально для постановки базы.</p>
+                </div>
+                <div class="card reveal">
+                    <h3>Персонально</h3>
+                    <p>Индивидуальная работа на лапах. Постановка техники с нуля и точечное исправление ошибок.</p>
+                </div>
+                <div class="card reveal">
+                    <h3>Юниоры</h3>
+                    <p>Занятия в общей группе.<br>Дисциплина, мощное ОФП и правильный пример старших товарищей.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 60px; align-items: center;">
+                <div class="photo-wrapper reveal">
+                    <img src="qphoto/coach.jpg" alt="Алексей Климцев">
+                </div>
+                <div>
+                    <span style="color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem;">Главный тренер</span>
+                    <h2 style="font-size: 3rem; margin: 10px 0 20px; font-weight: 700; letter-spacing: -1px;">Алексей Климцев</h2>
+                    <p style="margin-bottom: 20px; color: var(--text-muted);">Мастер спорта по боксу с 10-летним стажем. Моя методика — это не просто физика, это стратегия и дисциплина ума.</p>
+                    <ul style="list-style: none; color: var(--text-main); font-size: 0.95rem; font-weight: 500;">
+                        <li style="margin-bottom: 12px; border-bottom: 1px solid #333; padding-bottom: 12px;">Индивидуальный подход к каждому ученику</li>
+                        <li style="margin-bottom: 12px; border-bottom: 1px solid #333; padding-bottom: 12px;">Подготовка к любительским турнирам</li>
+                        <li>Постановка нокаутирующего удара с нуля</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts" class="cta-section reveal">
+        <div class="container">
+            <h2>Готов начать?</h2>
+            <p>Сургут. ул. Энергетиков, 47 (2-й блок)</p>
+            <a href="https://t.me/ТВОЙ_ТЕЛЕГРАМ" target="_blank" class="btn">Написать тренеру</a>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Находим все элементы с классом reveal
+            const reveals = document.querySelectorAll('.reveal');
+
+            // Настраиваем "наблюдателя"
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 // Элемент начнет появляться, когда покажется на 15%
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Как только элемент появился, перестаем за ним следить (чтобы анимация была только 1 раз)
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Запускаем наблюдение для каждого элемента
+            reveals.forEach(reveal => {
+                observer.observe(reveal);
+            });
+        });
+    </script>
+</body>
+</html>
+
+</body>
+</html>
